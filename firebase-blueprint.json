@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "User accounts with role (customer, seller, admin) and subscription tier",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "seller", "admin"] },
+        "subscriptionPlan": { "type": "string", "enum": ["free", "gold", "platinum", "diamond"] },
+        "subscriptionExpiresAt": { "type": "string" },
+        "avatar": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "subscriptionPlan"]
+    },
+    "listings": {
+      "title": "Marketplace Listings",
+      "description": "All ads posted by sellers and customers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "sold", "expired", "removed", "pending_review"] },
+        "sellerId": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "urgent": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "price", "category", "status", "sellerId"]
+    },
+    "subscription_plans": {
+      "title": "Subscription Plans",
+      "description": "Gold, Platinum, and Diamond membership plans",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "adLimit": { "type": "number" },
+        "featuredAdLimit": { "type": "number" },
+        "validityDays": { "type": "number" }
+      },
+      "required": ["id", "name", "price"]
+    },
+    "payment_gateways": {
+      "title": "Payment Gateways",
+      "description": "Admin configurable payment gateways like Razorpay, Stripe, UPI",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "isLive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "enabled"]
+    },
+    "transactions": {
+      "title": "Payment Transactions",
+      "description": "Records of subscription and ad boost purchases",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "gateway": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "userId", "amount", "status"]
+    }
+  }
+}
